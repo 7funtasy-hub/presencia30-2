@@ -57,6 +57,7 @@ li{margin:5px 0;font-size:14px}
 .tag.r{background:rgba(245,158,11,.15);color:var(--warn);border-color:rgba(245,158,11,.35)}
 textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;resize:vertical;min-height:70px}
 select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+input[type=number]{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font:inherit;font-size:13px;width:90px}
 video{width:100%;border-radius:10px;background:#000;display:none;margin-top:10px;max-height:230px}
 audio{width:100%;margin-top:10px;display:none}
 .bar{height:7px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:5px}
@@ -102,6 +103,7 @@ details .body{padding:0 14px 14px;border-top:1px solid var(--line)}
 </nav>
 <script>
 "use strict";
+
 /* ============ ESTADO ============ */
 var S={}; try{S=JSON.parse(localStorage.getItem("p30")||"{}")}catch(e){S={}}
 S.done=S.done||{}; S.retos=S.retos||{}; S.gates=S.gates||{}; S.log=S.log||[]; S.cur=S.cur||null;
@@ -282,77 +284,66 @@ var REJECTIONS=[
  no:["No preguntes «¿a quién?» con tono de celos.","No digas «yo también, a ti» (queda forzado).","No te quedes rondando ni pidas el número igual."],
  yes:["«Perfecto, sin problema. Que vaya bien.» — media sonrisa, 1 s de contacto visual, te vas.","Opcional, solo si el tono fue neutro (no hostil): «Si al final te dejan tirada, la cola de al lado está mejor. Suerte.» Y te vas. Una frase, no dos."],
  ref:"Que espere a alguien no es un juicio sobre ti. Es un dato. Retirarte con calma mantiene tu marco intacto."},
-
 {id:"novio",t:"«Tengo novio»",tag:"No claro",
  sig:"Lo dice rápido, sin agresividad, a veces con una sonrisa leve.",
  means:"Puede ser verdad o puede ser un escudo. En ambos casos es un no, y merece el mismo respeto.",
  no:["No digas «solo quería amigos» (suena a excusa patética).","No digas «pues yo no le digo nada» ni propongas secretos.","No preguntes «¿y qué tal?» buscando una grieta."],
  yes:["«Vaya, suerte la suya. Disfruta de la noche.» y te vas.","«Se agradece la claridad. Que vaya bien.» (reconocer la sinceridad da estatus, no lo quita)."],
  ref:"La honestidad de ella te ahorra tiempo. Un no claro es infinitamente mejor que un sí falso. Retírate con la cabeza alta."},
-
 {id:"nointeresa",t:"«No, gracias» / «No me interesa»",tag:"Cierre limpio",
  sig:"Tono seco, respuestas cortas, no se abre a más.",
  means:"Cierre limpio. No hay nada que negociar ni que interpretar.",
  no:["No preguntes «¿por qué?» (suena a reproche).","No digas «solo te hablo yo» (te justificas).","No te rías sin motivo para disimular."],
  yes:["«Entendido. Que tengas buen día.» Una sola frase, media sonrisa, te vas.","Ni una palabra más. El silencio al salir es tuyo."],
  ref:"Es el ejemplo más puro de «no es personal». Cero drama, cero análisis. Siguiente."},
-
 {id:"hostil",t:"«Déjame en paz» / «No me molestes»",tag:"Límite real",
  sig:"Tono alto, cuerpo rígido, cara seria, distancia.",
  means:"La puerta está cerrada y hay tensión. La prioridad absoluta es desescalar.",
  no:["No respondas con hostilidad ni sarcasmo.","No digas «tranquila, mujer» ni «no te pongas así».","No te quedes a explicar ni a justificarte."],
  yes:["«Tranquila, me voy. Que vaya bien.» Voz baja, sin sarcasmo. Te vas.","Cero contacto visual extra, cero gesto de rendición."],
  ref:"Esto no es un juego ni un reto. Si hay tensión real, la única jugada es retirarse rápido. Un no hostil no es un desafío: es un límite. Respétalo y desaparece."},
-
 {id:"prisa",t:"«Voy con prisa» / «Me tengo que ir»",tag:"Ahora no",
  sig:"Mira la hora, ajusta el bolso, da un paso atrás.",
  means:"Puede ser verdad o una salida. En ambos casos: no ahora.",
  no:["No aceleres tu ritmo para seguirla.","No preguntes «¿seguro?» dos veces.","No pidas el número en ese momento: es presión."],
  yes:["«Claro, no te entretengo. Que te vaya bien.» Te vas.","Si la conversación previa fue bien: «Si te pillo otro día con más tiempo, te digo lo que iba a decir. ¿Cómo te llamas?» — una sola pregunta, y la dejas ir."],
  ref:"El «ahora no» no es un «nunca». Retirarte con elegancia deja la puerta abierta sin forzarla."},
-
 {id:"vacilando",t:"«¿Me estás vacilando?» / desconfianza",tag:"Prueba, no no",
  sig:"Cejas levantadas, sonrisa incrédula, «ya, claro».",
  means:"Te está testeando la intención o el marco. No es un no: es un filtro.",
  no:["No te justifiques («es que...»).","No cambies de tema por miedo.","No te pongas nervioso ni hables más rápido."],
  yes:["«¿Vacilarte? Para nada. Solo quería saber si esa cola es siempre así de lenta.» Vuelta al contexto, sin defensa.","«Con esa carita, ¿qué quieres que haga?» Con sonrisa, solo si el tono lo permite."],
  ref:"La desconfianza suele ser un filtro. Si te justificas, pierdes. Si sigues calmado, la puerta se abre o se cierra limpia. Ambas están bien."},
-
 {id:"desconocidos",t:"«No hablo con desconocidos»",tag:"Límite claro",
  sig:"Paso atrás, cruza los brazos, mirada esquiva.",
  means:"Límite de seguridad. Puede ser por prudencia o por desinterés. Ambas = no.",
  no:["No digas «pero si soy de fiar» (no puedes demostrarlo).","No digas «solo un momento» ni insistas.","No te quedes en su espacio."],
  yes:["«Me parece perfecto. Cuídate.» Te vas sin insistir, sin gesto de fastidio.","Si quieres dejar algo: «Oye, si te apetece hablar otro día, aquí estoy. Que vaya bien.» Y te vas."],
  ref:"El marco de seguridad de ella es válido. Respetarlo te da más estatus que saltarlo. El que insiste queda mal; el que se va con calma queda bien."},
-
 {id:"grupo",t:"«Estoy con mis amigas» (grupo)",tag:"Contexto",
  sig:"Está en grupo, te mira poco, respuestas cortas.",
  means:"El grupo es la conversación. Si interrumpes a ella sola, pierdes.",
  no:["No te dirijas solo a ella ignorando al grupo.","No toques a nadie ni te acerques demasiado.","No fuerces una conversación larga si el grupo no está receptivo."],
  yes:["«Perdonad, no quiero interrumpir. Solo venía a decir que [contexto]. Que lo paséis bien.» Te vas.","Si el grupo está receptivo, habla AL GRUPO: «¿Qué vais a hacer después?» Nunca «¿tú sola?»."],
  ref:"Si sales con calma, sumas. Si fuerzas, restas. La salida limpia deja mejor recuerdo que una conversación forzada."},
-
 {id:"digital",t:"Digital: visto sin respuesta / ghosting",tag:"Retirada",
  sig:"Visto, «seco», respuestas de una palabra, días sin contestar.",
  means:"Desinterés o vida ocupada. En ambos casos: retirada.",
  no:["No doble mensaje.","No «¿hola?», «¿estás bien?», «¿te he hecho algo?».","No te justifiques ni des explicaciones largas."],
  yes:["Primer mensaje: pregunta concreta y fácil de responder.","Si responde seco: un segundo y último intento ligero.","Si vuelve silencio: «Te dejo tranquila que andas liada. Si te apetece, seguimos otro día.» Y desapareces de verdad."],
  ref:"Perseguir baja valor; retirarte con elegancia lo sube. Y te ahorra energía para la siguiente. No hay tercer mensaje: eso es la regla."},
-
 {id:"edadfiltro",t:"«Eres muy joven / muy mayor para mí»",tag:"Filtro",
  sig:"Lo dice con ligereza o con pena, a veces como excusa.",
  means:"Filtro de edad. Puede ser real o puede ser una excusa amable. Da igual: es un no.",
  no:["No digas «la edad es un número» (suena a defensa).","No digas «pero si soy muy maduro» (te pones en evidencia).","No intentes convencerla con ejemplos."],
  yes:["«Lo entiendo, no siempre encaja. Que vaya bien.» Limpio.","Si hay humor: «Me lo apunto como reto personal. Pero no te agobio, que vaya bien.» Una frase, y te vas."],
  ref:"No es un rechazo a ti: es un filtro de compatibilidad. No hay nada que argumentar. El que argumenta, pierde."},
-
 {id:"quequieres",t:"«¿Y tú qué quieres?» (desconfianza / test)",tag:"Test",
  sig:"Tono seco, mirada fija, «dime».",
  means:"Te está poniendo a prueba. Filtro defensivo, no rechazo.",
  no:["No digas «nada, nada» (cobarde).","No digas «solo conocerte» (vago).","No te enredes en «pues... es que...»."],
  yes:["«Conocerte un poco, sin plan. Si no apetece, lo dejamos.» Honesto y ligero.","«Tampoco mucho. Solo me pica la curiosidad, y luego cada uno a lo suyo.» Más relajado."],
  ref:"La honestidad sin presión desarma. Elige una de las dos y calla. No añadas una tercera frase: la tercera siempre la caga."},
-
 {id:"palabra",t:"Respuesta de una palabra (seca)",tag:"Sin reciprocidad",
  sig:"«sí», «no», «ok», «ya».",
  means:"No hay interés ahora mismo. Puede ser timidez o desinterés. En ambos casos: no es tu día.",
@@ -393,38 +384,53 @@ function toggleT(btn){
   },1000);
 }
 
-/* ============ GRABACIÓN Y ANÁLISIS ============ */
-var MUL=["eh","este","o sea","bueno","pues","en plan","como","mmm","vale"];
-var R={stream:null,mr:null,chunks:[],sr:null,text:"",t0:0,url:null,secs:0,mode:"video"};
+/* ============ GRABACIÓN, SUBIDA Y ANÁLISIS ============ */
+var MUL=["eh","este","o sea","en plan","mmm"];
+var R={stream:null,mr:null,chunks:[],sr:null,text:"",t0:0,url:null,secs:0,mode:"video",uploaded:false};
+
 function srSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+
 function startSR(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   var note=$("#srnote");
-  if(!SR){if(note)note.textContent="Este navegador no soporta análisis automático de voz. Usa Chrome en Android o escritorio. Puedes escribir la transcripción a mano y analizar igual.";return}
+  if(!SR){
+    if(note)note.textContent="Transcripción automática: no disponible en este navegador. Escribe lo que dijiste en el cuadro.";
+    return;
+  }
   try{
     var sr=new SR(); sr.lang="es-ES"; sr.continuous=true; sr.interimResults=true;
     sr.onresult=function(e){
       var t="";
       for(var i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript+" "}
       R.text=t;
-      var ta=$("#transcript"); if(ta){ta.value=t.trim()}
+      var ta=$("#transcript"); if(ta){ta.value=t.trim(); updateWordCount();}
     };
-    sr.onerror=function(){}; sr.onend=function(){};
+    sr.onerror=function(ev){
+      var note=$("#srnote");
+      if(note){
+        if(ev && ev.error==="not-allowed") note.textContent="Permiso de micrófono denegado. Escribe la transcripción a mano.";
+        else if(ev && ev.error==="no-speech") note.textContent="No se ha detectado voz.";
+      }
+    };
+    sr.onend=function(){};
     R.sr=sr; sr.start();
   }catch(e){}
 }
+
 function stopStream(){
   if(R.stream){try{R.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}R.stream=null}
   if(R.sr){try{R.sr.stop()}catch(e){}R.sr=null}
 }
+
 function startRec(){
+  if(R.url){ try{URL.revokeObjectURL(R.url)}catch(e){} R.url=null; R.uploaded=false; }
   var mode=($("#mode")||{}).value||"video"; R.mode=mode;
   var c={audio:true};
   if(mode==="video"){c.video={facingMode:"user",width:{ideal:720},height:{ideal:1280}}}
   navigator.mediaDevices.getUserMedia(c).then(function(stream){
     R.stream=stream;
     var v=$("#prev");
-    if(mode==="video"&&v){v.srcObject=stream;v.style.display="block";v.muted=true;v.play().catch(function(){})}
+    if(mode==="video"&&v){v.srcObject=stream;v.style.display="block";v.muted=true;v.controls=false;v.play().catch(function(){})}
     R.chunks=[]; R.text=""; R.secs=0;
     var mr=new MediaRecorder(stream); R.mr=mr;
     mr.ondataavailable=function(e){if(e.data&&e.data.size)R.chunks.push(e.data)};
@@ -434,7 +440,8 @@ function startRec(){
       if(R.url)URL.revokeObjectURL(R.url);
       R.url=URL.createObjectURL(blob);
       R.secs=(Date.now()-R.t0)/1000;
-      var p=$("#play"); if(p){p.src=R.url;p.style.display="block"}
+      R.uploaded=true;
+      attachUploadedMedia();
       var d=$("#dur"); if(d)d.textContent=R.secs.toFixed(1)+" s";
       var b=$("#recbtn"); if(b)b.textContent="● Grabar";
       stopStream();
@@ -442,10 +449,81 @@ function startRec(){
     mr.start(); R.t0=Date.now(); startSR();
     var b=$("#recbtn"); if(b)b.textContent="■ Parar";
   }).catch(function(e){
-    alert("No se pudo acceder al micrófono o cámara: "+e.message+"\n\nEn iPhone puede requerir HTTPS. Prueba con modo Audio o abre el archivo desde un servidor local.");
+    var msg = "No se pudo acceder al micrófono o cámara.";
+    var upload = "\n\nMientras tanto, usa el botón «Subir archivo» con un video o audio grabado con otra app (cámara del móvil, WhatsApp, etc.).";
+    if(e && e.name === "NotAllowedError"){
+      msg += "\n\nEl navegador ha denegado el permiso. Abriendo el archivo desde tu móvil o PC (no desde HTTPS), Chrome no te permite concederlo." + upload;
+    } else if(e && e.name === "NotFoundError"){
+      msg += "\n\nNo se detecta micrófono o cámara en este dispositivo." + upload;
+    } else if(e && e.name === "NotReadableError"){
+      msg += "\n\nOtra aplicación está usando la cámara o el micrófono. Ciérrala e inténtalo de nuevo." + upload;
+    } else {
+      msg += "\n\n" + (e && e.message ? e.message : "") + upload;
+    }
+    alert(msg);
   });
 }
+
 function stopRec(){ if(R.mr&&R.mr.state!=="inactive"){try{R.mr.stop()}catch(e){}} }
+
+function handleFile(input){
+  var file = input.files && input.files[0];
+  if(!file){ return; }
+  var t = (file.type||"");
+  var isVideo = t.indexOf("video/")===0;
+  var isAudio = t.indexOf("audio/")===0;
+  if(!isVideo && !isAudio){
+    alert("Formato no soportado. Usa mp4, mov, webm, mp3, m4a, ogg...");
+    input.value="";
+    return;
+  }
+  if(R.url){ try{URL.revokeObjectURL(R.url)}catch(e){} }
+  R.url = URL.createObjectURL(file);
+  R.secs = 0;
+  R.text = "";
+  R.mode = isVideo ? "video" : "audio";
+  R.uploaded = true;
+  var ta=$("#transcript"); if(ta) ta.value="";
+  var wc=$("#wcount"); if(wc) wc.textContent="0 palabras";
+  var an=$("#analysis"); if(an) an.innerHTML="";
+  var md=$("#manualdur"); if(md) md.value="";
+  attachUploadedMedia();
+  var note=$("#srnote");
+  if(note){
+    note.textContent = "Archivo cargado. 1) Pulsa ▶ en el reproductor para escucharlo. 2) Escribe la transcripción a mano. 3) Pulsa Analizar.";
+  }
+  input.value="";
+}
+
+function attachUploadedMedia(){
+  if(!R.uploaded || !R.url) return;
+  var v=$("#prev"), p=$("#play"), d=$("#dur"), md=$("#manualdur");
+  var updateDur=function(secs){
+    if(secs && isFinite(secs) && secs>0){
+      R.secs = secs;
+      if(d) d.textContent = secs.toFixed(1)+" s";
+      if(md && secs>0) md.value = Math.round(secs);
+    }
+  };
+  if(R.mode==="video" && v){
+    if(p){ p.pause(); p.style.display="none"; p.removeAttribute("src"); }
+    v.src=R.url; v.style.display="block"; v.controls=true; v.muted=false;
+    v.onloadedmetadata=function(){ updateDur(v.duration); };
+  } else if(R.mode==="audio" && p){
+    if(v){ v.pause(); v.style.display="none"; v.removeAttribute("src"); }
+    p.src=R.url; p.style.display="block";
+    p.onloadedmetadata=function(){ updateDur(p.duration); };
+  }
+  var m=$("#mode"); if(m) m.value=R.mode;
+}
+
+function updateWordCount(){
+  var ta=$("#transcript"); var wc=$("#wcount");
+  if(!ta||!wc) return;
+  var words=(ta.value.trim().match(/\S+/g)||[]).length;
+  wc.textContent = words + " palabras";
+}
+
 function countMul(text){
   var low=text.toLowerCase(), total=0, detail={};
   for(var i=0;i<MUL.length;i++){
@@ -456,13 +534,19 @@ function countMul(text){
   }
   return {total:total,detail:detail};
 }
+
 function analyze(){
   var ta=$("#transcript");
   var text=(ta?ta.value:"").trim();
+  if(!text){alert("Necesitas una transcripción. Escucha tu grabación y escribe lo que dijiste en el cuadro.");return}
   var secs=R.secs||0;
-  if(!secs){var d=$("#dur"); if(d){var n=parseFloat(d.textContent); if(!isNaN(n))secs=n}}
-  if(!text){alert("Necesitas una transcripción. Graba con el micrófono activo (Chrome) o escríbela a mano en el cuadro.");return}
-  if(!secs)secs=60;
+  if(!secs){var d=$("#dur"); if(d){var n=parseFloat(d.textContent); if(!isNaN(n)&&n>0)secs=n}}
+  var manual = parseFloat(($("#manualdur")||{}).value||"");
+  if(manual && manual>0) secs = manual;
+  if(!secs || secs<=0 || !isFinite(secs)){
+    alert("No se ha detectado la duración. Escucha el archivo para que cargue la duración, o introdúcela en el campo «Duración (s)».");
+    return;
+  }
   var words=text.split(/\s+/).filter(function(w){return w.length>0});
   var wpm=Math.round(words.length/(secs/60));
   var mu=countMul(text);
@@ -475,6 +559,7 @@ function analyze(){
   S.log.push(entry); if(S.log.length>60)S.log=S.log.slice(-60);
   save(); renderAnalysis(entry,mu);
 }
+
 function renderAnalysis(e,mu){
   var html='<div class="card"><h2>Análisis de la sesión</h2><p class="sub">Día '+e.d+' · '+e.secs+' s grabados</p>';
   html+=metric("Claridad",e.clarity)+metric("Fluidez",e.fluidez)+metric("Presencia",e.pres);
@@ -490,6 +575,7 @@ function renderAnalysis(e,mu){
   html+='</div>';
   var box=$("#analysis"); if(box)box.innerHTML=html;
 }
+
 function metric(name,val){
   return '<div class="met"><div class="lbl"><span>'+name+'</span><b>'+val+'/100</b></div><div class="bar"><i style="width:'+val+'%"></i></div></div>';
 }
@@ -548,15 +634,24 @@ function renderHoy(){
     h+='</div>';
   }
 
-  h+='<div class="card"><h2>Grabar y analizar</h2><p class="sub">Graba en video para revisar las manos, o en audio si solo quieres voz.</p>';
-  h+='<div class="row"><select id="mode"><option value="video">Video (manos)</option><option value="audio">Solo audio</option></select>';
+  h+='<div class="card"><h2>Grabar o subir y analizar</h2>';
+  h+='<p class="sub">Si el navegador te deja grabar con cámara/micrófono, perfecto. Si no, graba con otra app del móvil (Cámara, WhatsApp, Grabadora) y sube el archivo aquí.</p>';
+  h+='<div class="row">';
+  h+='<select id="mode"><option value="video">Video (manos)</option><option value="audio">Solo audio</option></select>';
   h+='<button class="btn" id="recbtn">● Grabar</button>';
-  h+='<button class="btn sec" id="anbtn">Analizar</button></div>';
-  h+='<p class="sub" id="srnote" style="margin-top:8px">Análisis automático de voz: '+(srSupported()?"disponible en este navegador":"no disponible, escribe la transcripción a mano")+'</p>';
+  h+='<button class="btn sec" id="upbtn">⬆ Subir archivo</button>';
+  h+='<input type="file" id="filein" accept="audio/*,video/*" style="display:none">';
+  h+='<button class="btn sec" id="anbtn">Analizar</button>';
+  h+='</div>';
+  h+='<p class="sub" id="srnote" style="margin-top:8px">Análisis: escribe la transcripción o graba con micrófono si tienes permiso.</p>';
   h+='<video id="prev" playsinline></video>';
   h+='<audio id="play" controls></audio>';
-  h+='<p class="sub" style="margin-top:8px">Duración: <b id="dur">0.0 s</b></p>';
-  h+='<textarea id="transcript" placeholder="La transcripción aparecerá aquí (o escríbela tú)."></textarea>';
+  h+='<div class="row" style="margin-top:8px">';
+  h+='<span class="sub" style="margin:0">Duración:</span><b id="dur" style="font-size:13px">0.0 s</b>';
+  h+='<span class="sub" style="margin:0 0 0 10px">Manual (s):</span><input type="number" id="manualdur" min="1" max="3600" placeholder="—">';
+  h+='</div>';
+  h+='<div class="row" style="justify-content:space-between;margin-top:10px"><span class="sub" style="margin:0">Transcripción (escribe lo que dijiste)</span><span class="sub" id="wcount" style="margin:0">0 palabras</span></div>';
+  h+='<textarea id="transcript" placeholder="Escucha tu grabación y escribe lo que dijiste. No hace falta literal, con las ideas clave basta."></textarea>';
   h+='<div class="row" style="margin-top:10px"><span class="sub" style="margin:0">Presencia (autoevaluación):</span><input type="range" id="pres" min="1" max="5" value="3" style="flex:1"></div>';
   h+='<div id="analysis"></div>';
   h+='</div>';
@@ -571,6 +666,7 @@ function renderHoy(){
   $("#view").innerHTML=h;
   bindHoy();
 }
+
 function bindHoy(){
   var d=S.cur, day=dayByD(d), p=S.done[d];
   var tms=document.querySelectorAll(".tm");
@@ -585,7 +681,10 @@ function bindHoy(){
   }
   var bs=$("#bstart"); if(bs)bs.onclick=function(){breathCycle()};
   var rb=$("#recbtn"); if(rb)rb.onclick=function(){ if(R.mr&&R.mr.state==="recording")stopRec(); else startRec(); };
+  var ub=$("#upbtn"); if(ub)ub.onclick=function(){ var fi=$("#filein"); if(fi) fi.click(); };
+  var fi=$("#filein"); if(fi)fi.onchange=function(){ handleFile(this); };
   var ab=$("#anbtn"); if(ab)ab.onclick=analyze;
+  var tc=$("#transcript"); if(tc)tc.oninput=updateWordCount;
   var gc=$("#gatechk"); if(gc)gc.onchange=function(){
     var w=day.w;
     if(this.checked){S.gates[w]=true}else{delete S.gates[w]}
@@ -593,6 +692,8 @@ function bindHoy(){
   };
   var nd=$("#nextday"); if(nd)nd.onclick=function(){ S.cur=Math.min(30,d+1); save(); renderHoy(); window.scrollTo(0,0); };
   var nt=$("#note"); if(nt)nt.oninput=function(){p.note=this.value;save()};
+  attachUploadedMedia();
+  updateWordCount();
 }
 
 /* ============ RESPIRACIÓN GUIADA ============ */
@@ -727,7 +828,7 @@ function renderProg(){
     }
     h+='</div>';
   }else{
-    h+='<div class="card"><p class="sub" style="margin:0">Aún no hay sesiones analizadas. Graba y pulsa Analizar en la pestaña Hoy.</p></div>';
+    h+='<div class="card"><p class="sub" style="margin:0">Aún no hay sesiones analizadas. Graba o sube un archivo y pulsa Analizar en la pestaña Hoy.</p></div>';
   }
   h+='<div class="card"><h2>Reiniciar</h2><p class="sub">Borra todo tu progreso guardado en este dispositivo.</p><button class="btn bad" id="reset">Borrar progreso</button></div>';
   $("#view").innerHTML=h;
