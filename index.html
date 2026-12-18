@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Presencia 30">
+<title>Presencia 30</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0e1116;--card:#171c24;--card2:#1d2430;--line:#252c38;--txt:#e8edf5;--dim:#8d99ab;--acc:#7c5cff;--acc2:#22d3ee;--ok:#34d399;--warn:#f59e0b;--bad:#ef4444}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:78px}
+header{position:sticky;top:0;z-index:20;background:rgba(14,17,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:11px 16px;display:flex;justify-content:space-between;align-items:center}
+h1{font-size:15px;margin:0;letter-spacing:.4px;font-weight:600}
+.pill{font-size:12px;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 10px}
+main{padding:14px 16px 26px;max-width:640px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(14,17,22,.97);border-top:1px solid var(--line);backdrop-filter:blur(10px);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;background:none;border:0;color:var(--dim);font:inherit;font-size:10.5px;padding:9px 2px 11px;display:flex;flex-direction:column;gap:3px;align-items:center;cursor:pointer}
+nav button.on{color:var(--acc2)}
+nav .ic{font-size:17px;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 4px;letter-spacing:.3px}
+.card h3{font-size:13px;margin:14px 0 6px;color:var(--acc2);letter-spacing:.5px;text-transform:uppercase}
+.sub{color:var(--dim);font-size:12.5px;margin:0 0 10px}
+ol,ul{margin:0;padding-left:20px}
+li{margin:5px 0;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.ok{background:var(--ok);color:#06241a}
+.btn.bad{background:var(--bad)}
+.btn:disabled{opacity:.4}
+.blk{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.blk:first-child{border-top:0;padding-top:0;margin-top:0}
+.blkhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.blkhead b{font-size:13.5px}
+.chip{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:99px;padding:3px 8px}
+.tm{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer;min-width:62px}
+.chk{display:flex;gap:9px;align-items:flex-start;margin-top:12px;padding:10px;background:var(--card2);border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.chk input{margin-top:2px;width:18px;height:18px;accent-color:var(--acc2);flex:0 0 auto}
+.chk span{font-size:13px}
+.day{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:8px}
+.day.lock{opacity:.45}
+.day.cur{border-color:var(--acc2)}
+.day.done{border-color:var(--ok)}
+.day .n{font-size:12px;color:var(--dim);width:26px;flex:0 0 auto}
+.day .tt{flex:1;font-size:13.5px}
+.day .tt small{display:block;color:var(--dim);font-size:11.5px}
+.tag{font-size:10px;border-radius:6px;padding:2px 6px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+.tag.g{background:rgba(124,92,255,.18);color:#b9a8ff;border-color:rgba(124,92,255,.4)}
+.tag.ok{background:rgba(52,211,153,.15);color:var(--ok);border-color:rgba(52,211,153,.35)}
+.tag.r{background:rgba(245,158,11,.15);color:var(--warn);border-color:rgba(245,158,11,.35)}
+textarea{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;resize:vertical;min-height:70px}
+select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px;font:inherit;font-size:13px}
+video{width:100%;border-radius:10px;background:#000;display:none;margin-top:10px;max-height:230px}
+audio{width:100%;margin-top:10px;display:none}
+.bar{height:7px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:5px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.met{margin:10px 0}
+.met .lbl{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim)}
+.met .lbl b{color:var(--txt)}
+.breathe{width:150px;height:150px;border-radius:50%;margin:14px auto;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--dim);border:2px solid var(--line);transition:transform 4s ease-in-out, background .8s;background:var(--card2);text-align:center;padding:10px}
+.wk{font-size:11.5px;color:var(--dim);letter-spacing:1px;text-transform:uppercase;margin:18px 0 8px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.stat .k{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
+.stat .v{font-size:20px;font-weight:700;margin-top:2px}
+.quote{border-left:3px solid var(--acc);padding:6px 0 6px 12px;color:#c9d2e0;font-size:13px;margin:10px 0;font-style:italic}
+.warnbox{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:10px;padding:11px;font-size:13px;color:#ffc9c9;margin-top:10px}
+.okbox{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.3);border-radius:10px;padding:11px;font-size:13px;color:#b7f4dc;margin-top:10px}
+.logrow{display:flex;justify-content:space-between;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--dim)}
+.logrow b{color:var(--txt)}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+details summary{padding:13px 14px;cursor:pointer;list-style:none;font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--dim);font-size:19px;line-height:1;font-weight:400}
+details[open] summary::after{content:"−"}
+details .body{padding:0 14px 14px;border-top:1px solid var(--line)}
+.no{color:#ffc9c9}
+.no li::marker{color:var(--bad)}
+.yes{color:#b7f4dc}
+.yes li::marker{color:var(--ok)}
+</style>
+</head>
+<body>
+<header>
+  <h1>PRESENCIA 30</h1>
+  <div class="pill" id="hdr"></div>
+</header>
+<main id="view"></main>
+<nav>
+  <button data-t="hoy" class="on"><span class="ic">◉</span>Hoy</button>
+  <button data-t="plan"><span class="ic">▤</span>Plan</button>
+  <button data-t="retos"><span class="ic">★</span>Retos</button>
+  <button data-t="rechazos"><span class="ic">✕</span>Rechazos</button>
+  <button data-t="prog"><span class="ic">▮</span>Progreso</button>
+</nav>
+<script>
+"use strict";
+/* ============ ESTADO ============ */
+var S={}; try{S=JSON.parse(localStorage.getItem("p30")||"{}")}catch(e){S={}}
+S.done=S.done||{}; S.retos=S.retos||{}; S.gates=S.gates||{}; S.log=S.log||[]; S.cur=S.cur||null;
+function save(){try{localStorage.setItem("p30",JSON.stringify(S))}catch(e){}}
+
+/* ============ DATOS: PLAN 30 DÍAS ============ */
+var PLAN=[
+{d:1,w:1,t:"Respiración diafragmática",goal:"Descubrir de dónde sale tu voz",
+ breath:["Una mano en el abdomen, otra en el pecho.","Inhala 4 s por la nariz llevando el aire AL ABDOMEN. Solo debe moverse la mano de abajo.","Retén 7 s.","Exhala 8 s por la boca, como empañando un cristal.","Repite 5 ciclos. Si te marea, baja a 4-4-6."],
+ tech:["Lee 3 veces: «La voz clara empieza en el aire que entra, no en la boca que habla».","Golpea suave la mesa en cada sílaba tónica.","Objetivo: volumen medio, cero prisa."],
+ apply:["Grábate 60 s presentándote: quién eres, a qué te dedicas, algo que te gusta.","Escucha. Anota: ¿te faltó aire? ¿cuántos «eh» contaste?"]},
+{d:2,w:1,t:"Apoyo y resistencia",goal:"Sostener el aire sin que la voz caiga",
+ breath:["Inhala 4 s, exhala 8 s. 5 ciclos.","Inhala y exhala con un «sss» largo y constante. Cuenta los segundos hasta que se acabe el aire.","Repite 3 veces y anota tu marca. Meta: 20 s."],
+ tech:["Cuenta del 1 al 20 con voz firme, sin que el volumen caiga al final de cada número.","Sube el volumen en el 10 y el 20, bájalo en el 15. Control, no grito."],
+ apply:["Grábate contando del 1 al 20 y di tu marca de «sss».","Escucha si el final de frase se te apaga."]},
+{d:3,w:1,t:"Articulación: consonantes",goal:"Que se te entienda sin esfuerzo",
+ breath:["4-7-8 x3.","Exhala con «fff» corto y fuerte x5, luego «sss» largo."],
+ tech:["«Tres tristes tigres tragaban trigo en un trigal.» 5 veces: lento, luego normal.","«El perro de San Roque no tiene rabo porque Ramón Ramírez se lo ha cortado.» 5 veces.","Muerde exagerado las consonantes. Si suena ridículo, vas bien."],
+ apply:["Grábate leyendo un párrafo de un libro. Objetivo: que se entienda cada palabra.","Compara velocidad normal vs. lenta: ¿cuál suena más seguro?"]},
+{d:4,w:1,t:"Pausas y ritmo",goal:"Que tus palabras tengan peso",
+ breath:["4-7-8 x3.","Inhala 4, exhala 4 contando en voz alta hasta 8 sin que se acabe el aire."],
+ tech:["Lee y para 1 s en cada barra: «Hoy he decidido / que voy a hablar despacio / porque tengo algo que decir.»","Repite 5 veces marcando las pausas.","Regla: la pausa va ANTES de la palabra importante, no después."],
+ apply:["Grábate 60 s explicando algo que sabes hacer bien, con al menos 4 pausas de 1 s.","Escucha: ¿las pausas te dan peso o te dan miedo?"]},
+{d:5,w:1,t:"Volumen y entonación",goal:"Que tu voz diga cosas sin palabras",
+ breath:["4-7-8 x3.","«Pa-ta-ka» 10 veces subiendo el volumen progresivamente."],
+ tech:["Lee la misma frase 3 veces: neutra, sorprendida, seria. Cambia solo la entonación.","Misma frase como pregunta y como afirmación: «¿Vienes?» / «Vienes.»"],
+ apply:["Grábate 60 s contando algo que te dio rabia y luego algo que te hizo gracia.","Escucha: ¿se nota la diferencia sin ver la cara?"]},
+{d:6,w:1,t:"Aplicación: tu tema",goal:"Tu primera grabación larga",
+ breath:["4-7-8 x3."],
+ tech:["Elige un tema que te apasione. Estructura en 3 puntos: qué es, por qué te importa, una anécdota.","Ensaya los 3 puntos en voz alta 2 veces."],
+ apply:["Grábate 2 minutos sobre ese tema SIN leer.","Analiza con la app: palabras por minuto y muletillas.","Meta de hoy: menos de 5 muletillas."]},
+{d:7,w:1,t:"Puerta de nivel 1: tu voz sin aire",goal:"Superar la primera puerta",gate:{sec:60,label:"Video de 60 s sin quedarte sin aire"},
+ breath:["4-7-8 x3 antes de grabar."],
+ tech:["Repasa: respiración abdominal, pausas antes de lo importante, consonantes claras."],
+ apply:["Grábate en VIDEO 60 s hablando de ti sin leer.","Requisitos: no quedarte sin aire a mitad de frase, muletillas ≤ 3, se te entiende sin esfuerzo.","Marca la puerta para desbloquear la semana 2."]},
+
+{d:8,w:2,t:"Gestos de énfasis",goal:"Que tus manos subrayen",
+ breath:["4-7-8 x3."],
+ tech:["Palma abierta hacia abajo, un golpe seco en el aire al decir la palabra clave. Uno por idea.","Practica: «Esto / es / importante» con el gesto en «importante».","Regla de oro: el gesto LLEGA con la palabra y SE RETIRA. No se queda flotando."],
+ apply:["Grábate 60 s diciendo 3 cosas que te gustan, con un gesto de énfasis en cada una."]},
+{d:9,w:2,t:"Gestos de tamaño y cantidad",goal:"Que tus manos midan",
+ breath:["4-7-8 x3."],
+ tech:["Mide con las manos: «era así de grande» (separadas), «fue un desastre enorme» (arriba).","Cuenta con los dedos 1-2-3 sin bajar la mirada a la mano.","Codos cerca del cuerpo: gestos amplios pero no aspavientos."],
+ apply:["Grábate 60 s explicando cómo se hace algo paso a paso, contando con los dedos."]},
+{d:10,w:2,t:"Gestos de apertura",goal:"Que tus manos inviten",
+ breath:["4-7-8 x3."],
+ tech:["Palmas hacia arriba y afuera al invitar: «cuéntame», «y entonces».","Prueba la diferencia: 10 s con brazos cruzados vs. 10 s con palmas abiertas. Grábate ambas.","Postura base: hombros atrás y abajo, pecho abierto, manos visibles."],
+ apply:["Grábate 60 s invitando a alguien a algo (un plan, una idea) con gestos de apertura."]},
+{d:11,w:2,t:"Manos visibles, cuerpo abierto",goal:"Quitar los tics",
+ breath:["4-7-8 x3."],
+ tech:["Prohibido: manos en bolsillos, brazos cruzados, tocarse la cara o el pelo.","Reposo: una mano sobre otra delante del abdomen, o a los lados. Quietas cuando no hablan.","Si no sabes qué hacer con ellas: una relajada, la otra con un gesto pequeño."],
+ apply:["Grábate 90 s de pie, manos visibles y quietas entre gesto y gesto."]},
+{d:12,w:2,t:"Contar en 3 puntos con gestos",goal:"Estructura + manos a la vez",
+ breath:["4-7-8 x3."],
+ tech:["Estructura: «Tres cosas. Primero... Segundo... Tercero...» con un gesto distinto en cada una.","Primero: índice. Segundo: dos dedos. Tercero: mano abierta al frente.","Cada punto, una frase. No te explayes."],
+ apply:["Grábate 90 s con la estructura de 3 puntos sobre cualquier tema."]},
+{d:13,w:2,t:"Reto: adivinar la edad",goal:"Leer señales sin improvisar",reto:["edad"],
+ breath:["4-7-8 x3."],
+ tech:["Lee la ficha «Adivinar la edad» antes de practicar.","Ensaya el guion en voz alta 3 veces con rangos distintos.","Practica la cara de «me da igual acertar»: sonrisa leve, cejas neutras."],
+ apply:["Practícalo con un amigo o en un contexto relajado (tienda, café, cola).","Grábate después contando cómo fue."]},
+{d:14,w:2,t:"Puerta de nivel 2: manos que acompañan",goal:"Superar la segunda puerta",gate:{sec:120,label:"Video de 2 min con gestos naturales"},
+ breath:["4-7-8 x3."],
+ tech:["Repasa los 3 tipos de gesto: énfasis, tamaño, apertura."],
+ apply:["Video de 2 min con la estructura de 3 puntos y gestos.","Requisitos: manos visibles, gestos que llegan y se retiran, cero manos en bolsillos.","Confirma la puerta para desbloquear la semana 3."]},
+
+{d:15,w:3,t:"Contacto visual 70/30",goal:"Sostener la mirada sin incomodar",
+ breath:["4-7-8 x3.","Mirada: 3 s a los ojos, 1 s a un lado. Practica con un objeto o en el espejo."],
+ tech:["Regla 70/30: 70% a los ojos mientras hablas, 100% mientras escuchas.","Si te agobia, mira al entrecejo: es indistinguible.","Ni un segundo de móvil mientras la otra persona habla."],
+ apply:["Grábate 60 s hablando a cámara mirando al objetivo. Revisa: ¿mirada o huida?"]},
+{d:16,w:3,t:"Escucha activa",goal:"Que se sienta escuchada de verdad",
+ breath:["4-7-8 x3."],
+ tech:["No prepares tu respuesta mientras habla. Escucha hasta el final.","Repite la última idea con tus palabras: «O sea, que lo que te molestó fue...».","Una pregunta de seguimiento antes de contar nada tuyo.","Prohibido: «a mí me pasó lo mismo» como primera respuesta."],
+ apply:["Ten una conversación de 5 min. Cuenta cuántas veces preguntaste antes de hablar de ti."]},
+{d:17,w:3,t:"Contar una historia de 60 s",goal:"Que quieran oír la siguiente frase",
+ breath:["4-7-8 x3."],
+ tech:["Estructura: contexto en 1 frase, un problema, un giro, un remate.","Empieza por el momento más raro: «Iba a entrar al ascensor y...».","Detalle concreto: no «un perro», sino «un perro con impermeable amarillo»."],
+ apply:["Grábate 60 s con una historia real tuya. Analiza y anota la velocidad."]},
+{d:18,w:3,t:"Preguntas abiertas y seguimiento",goal:"Que la conversación no muera",
+ breath:["4-7-8 x3."],
+ tech:["Cambia el sí/no por: «¿cómo fue?», «¿qué te llamó la atención?», «¿y eso?».","Regla del «cuéntame más»: tras cada respuesta, una pregunta más antes de opinar.","Nunca dos preguntas seguidas sin comentar algo tuyo: parece un interrogatorio."],
+ apply:["Practica con 3 personas. Meta: 4 preguntas abiertas por conversación."]},
+{d:19,w:3,t:"Reto: adivinar de dónde es",goal:"Leer acento y léxico",reto:["origen"],
+ breath:["4-7-8 x3."],
+ tech:["Lee la ficha «Adivinar de dónde es».","Practica la respuesta al fallo: «Ah, pues me la juego igual», y pregunta qué te delató."],
+ apply:["Hazlo con alguien que no conozcas de nada. Anota qué pista acertó y cuál falló."]},
+{d:20,w:3,t:"Reto: el rechazo de entrada",goal:"Que tu cuerpo no se rompa con un no",reto:["rechazo","seca"],
+ breath:["4-7-8 x3 antes de exponerte.","Y una más después, para bajar pulsaciones."],
+ tech:["Lee las fichas «Rechazo de entrada» y «Respuesta seca».","Ensaya en voz alta 5 veces: «Perfecto, sin problema. Que vaya bien.»","Cuerpo: media sonrisa, un segundo de mirada, te vas sin acelerar el paso."],
+ apply:["Busca hoy una interacción donde esperes un no (pedir algo en una tienda, comentar algo a un desconocido).","La meta no es que diga sí. La meta es que tu cuerpo no se rompa si dice no."]},
+{d:21,w:3,t:"Puerta de nivel 3: conversación real",goal:"Superar la tercera puerta",gate:{sec:180,label:"Conversación simulada de 3 min"},
+ breath:["4-7-8 x3."],
+ tech:["Estructura: apertura, 3 preguntas abiertas, una historia corta tuya, salida limpia."],
+ apply:["Simula una conversación de 3 min de principio a fin.","Graba y confirma para desbloquear la semana 4."]},
+
+{d:22,w:4,t:"Abrir conversación con una desconocida",goal:"Dar el primer paso sin presión",reto:["abrir"],
+ breath:["4-7-8 x3 antes."],
+ tech:["Contexto primero: comenta la situación, no a ella. «Esto siempre está así de lleno, ¿no?».","Cierra con una pregunta, no con un halago: el halago en la primera frase incomoda.","Si la respuesta es corta, una segunda frase y punto. Regla de las 2 frases."],
+ apply:["Una apertura real hoy. Sin presión de resultado, solo de hacerlo."]},
+{d:23,w:4,t:"Tres rechazos en un día",goal:"Desensibilizarte al no",reto:["tres"],
+ breath:["4-7-8 x3."],
+ tech:["Objetivo contraintuitivo: buscar el no. Cuantos más no, mejor nota.","Después de cada no, respira 3 s y anota qué sentiste en el cuerpo.","El no es la meta, no el fallo. Así se desactiva el miedo."],
+ apply:["Tres interacciones donde el resultado esperado sea no. Puntúate por hacerlo, no por acertar."]},
+{d:24,w:4,t:"Cumplido específico y calibrado",goal:"Decir algo bonito sin ser pesado",reto:["cumplido"],
+ breath:["4-7-8 x3."],
+ tech:["Específico gana a genérico: «me gusta cómo te queda ese color» > «estás guapa».","Cumplido + pregunta: «Me encanta ese libro, ¿qué te ha parecido?».","Uno por conversación. Más de dos es adulación, y la adulación resta.","Después del cumplido, sigue hablando normal. No esperes reacción."],
+ apply:["Un cumplido específico y real hoy. Grábate contándolo después."]},
+{d:25,w:4,t:"Reto: doble adivinación",goal:"Encadenar lecturas",reto:["doble"],
+ breath:["4-7-8 x3."],
+ tech:["Encadena dos adivinaciones en la misma conversación: edad y origen, o ciudad y trabajo.","Entre una y otra, comenta algo tuyo. Si no, pareces adivino de feria.","El fallo se usa: «me he lucido», y sigues."],
+ apply:["Hazlo en una conversación real y anota las reacciones."]},
+{d:26,w:4,t:"Cita simulada",goal:"Ensayar el guion completo",
+ breath:["4-7-8 x3 antes."],
+ tech:["Estructura de 20 min: apertura con contexto, 2 historias cortas, 4 preguntas abiertas, una propuesta concreta.","La propuesta se hace con calma y sin justificarla: «El jueves hay algo que te va a gustar. ¿Te apetece?».","Si dice no, no insistas ni preguntes por qué."],
+ apply:["Simula la cita completa en voz alta 2 veces. Grábate en la segunda."]},
+{d:27,w:4,t:"Conversación de 5 minutos",goal:"Sostener sin que decaiga",reto:["cinco"],
+ breath:["4-7-8 x3."],
+ tech:["Si decae: vuelve al contexto (lo que os rodea) o cuenta algo tuyo corto.","Sal tú antes de que se agote: «me tengo que ir, pero me ha gustado hablar contigo»."],
+ apply:["Hazlo hoy. Anota cuánto duró."]},
+{d:28,w:4,t:"Puerta de nivel 4: simulación final",goal:"Cerrar el curso",gate:{sec:240,label:"Simulación final de 4 min"},
+ breath:["4-7-8 x3."],
+ tech:["Repasa todo: respiración, articulación, pausas, manos, mirada, escucha, salida."],
+ apply:["Simulación completa de 4 min: apertura, conexión, historia, propuesta de plan.","Requisitos: respiración controlada, muletillas bajas, gestos naturales, salida limpia.","Confirma para cerrar el curso."]},
+{d:29,w:4,t:"Repaso y consolidación",goal:"Arreglar tu punto débil",
+ breath:["4-7-8 x3."],
+ tech:["Repasa tu peor día: ¿fue voz, manos, mirada o miedo al no?","Vuelve a hacer solo el ejercicio de eso."],
+ apply:["Grábate 2 min y compara con los videos del día 7 y del día 14."]},
+{d:30,w:4,t:"Cierre: tu nueva línea base",goal:"Medirte y cerrar",
+ breath:["4-7-8 x3."],
+ tech:["Escribe 3 cosas que haces bien y 3 a mejorar.","Elige una sola a mejorar este mes."],
+ apply:["Video final de 2 min. Guárdalo: es tu nueva línea base."]}
+];
+
+/* ============ DATOS: RETOS ============ */
+var RETOS=[
+{id:"edad",d:13,t:"Adivinar la edad",why:"Entrena observación y calibración: te obliga a leer señales en vez de improvisar. Es un juego, no un examen.",
+ how:["Observa antes de hablar: vocabulario, referencias (música, series), cómo viste, cómo usa el móvil, energía.","Da SIEMPRE un rango de 3-4 años, nunca un número exacto.","Dilo por debajo de lo que crees: queda mejor y es más difícil fallar."],
+ script:["«A ver, voy a hacer una apuesta: por cómo hablas diría que estás entre 24 y 27.»","Si acierta: «Soy bueno leyendo gente, ¿eh?» y sigue con una pregunta: «¿Qué es lo que más me ha delatado?».","Si falla: «Por poco. De todas formas aparentas menos, te lo digo.»"],
+ key:"El reto no es acertar, es sostener la interacción después. Fallar y seguir conversando ES el entrenamiento."},
+{id:"origen",d:19,t:"Adivinar de dónde es",why:"Te fuerza a escuchar detalles (acento, léxico, entonación) y a convertir un fallo en tema de conversación.",
+ how:["Pistas: seseo/ceceo, léxico local (coche/carro, piso/departamento, vale/órale), entonación, velocidad, diminutivos.","Pregunta primero para dar margen: «Tienes un acento que no sitúo, ¿norte o sur?».","Si falla, tienes tres preguntas nuevas gratis."],
+ script:["«No sé por qué, pero te pega el norte. ¿Me equivoco?»","«¿Y qué me delata?» — esa pregunta te da información gratis para seguir hablando."],
+ key:"Si no tienes ni idea: «Voy a decir España, pero no sé dónde. Ilústrame.» Convertirlo en juego es la meta."},
+{id:"rechazo",d:20,t:"Rechazo de entrada",why:"La persona no está dispuesta a escucharte desde el principio. Entrenas que tu cuerpo no se rompa con un no.",
+ how:["Señales de puerta cerrada: respuestas de una palabra, cuerpo girado, mirada al móvil, auriculares puestos, prisa.","Regla de las 2 frases: haces dos intentos. Si sigue cerrada, cierras TÚ.","Salida elegante: media sonrisa, 1 s de contacto visual, te vas sin acelerar el paso.","No expliques, no te disculpes, no insistas."],
+ script:["Ella: «No, gracias» / «estoy esperando a alguien» / «no me interesa».","Tú: «Perfecto, sin problema. Que vaya bien.» Y te vas.","Cállate después. El silencio al salir es lo que mantiene tu marco."],
+ key:"Reencuadre: un rechazo no es un juicio sobre ti, es información sobre el momento de la otra persona. Lo que entrenas es recuperar la calma en 3 segundos: cuenta hasta 3 respirando y sigue con tu día."},
+{id:"seca",d:20,t:"Respuesta seca o visto sin respuesta",why:"La versión digital del rechazo de entrada: alguien que no te da nada. Entrenas a no perseguir.",
+ how:["Un mensaje, una pregunta. Si responde con 2 palabras o visto, un segundo y último intento con algo ligero.","Si vuelve a haber silencio: se acabó. No hay tercer mensaje.","Prohibido: doble mensaje, «¿hola?», «¿estás bien?», o justificarte."],
+ script:["Primero: pregunta concreta y fácil de responder.","Segundo (si fue seco): «Te dejo tranquila, que andas liada. Si te apetece, seguimos otro día.»","Y desapareces de verdad. Eso es estatus, no sumisión."],
+ key:"Perseguir baja tu valor. Retirarte con elegancia lo sube. Y además te ahorra energía para la siguiente."},
+{id:"abrir",d:22,t:"Abrir conversación con una desconocida",why:"Es la habilidad base. El objetivo es hacerlo, no que salga bien.",
+ how:["Contexto primero: comenta la situación, no a ella.","Cierra con una pregunta, no con un halago.","Si la respuesta es corta: una segunda frase y punto.","Cuerpo: relajado, medio girado (no de frente total), distancia de un brazo."],
+ script:["«Esto siempre está así de lleno, ¿no?»","«¿Sabes si merece la pena la cola de al lado?»","«Llevo cinco minutos mirando la carta y sigo sin decidirme. ¿Qué me recomiendas?»"],
+ key:"El 90% de tu resultado es hacerlo sin que se te note la intención. Si te tiembla la voz, hazlo igual."},
+{id:"tres",d:23,t:"Tres rechazos en un día",why:"Desensibilización pura. El miedo al no se apaga a base de no.",
+ how:["Tres interacciones donde el resultado esperado sea no.","Después de cada no: 3 respiraciones y anota qué sentiste en el cuerpo.","Puntúate por hacerlo, no por acertar.","Si no sientes nada después del segundo no, has ganado."],
+ script:["Pide algo pequeño (una dirección, una recomendación, una muestra).","Recibe el no o el sí con la misma calma."],
+ key:"Tu cerebro aprende que el no no mata. Literalmente. Hazlo tres veces y lo notarás."},
+{id:"cumplido",d:24,t:"Cumplido específico y calibrado",why:"Aprender a decir algo bonito sin ser pesado. Es lo que separa al que seduce del que incomoda.",
+ how:["Específico gana a genérico. «Me gusta cómo te queda ese color» > «estás guapa».","Cumplido + pregunta, para que no quede en el aire.","Uno por conversación. Más de dos es adulación, y la adulación resta.","Después sigue hablando normal. No esperes reacción."],
+ script:["«Me encanta cómo te ríes cuando cuentas eso.»","«Ese libro es bueno. ¿Lo has terminado?»"],
+ key:"El cumplido se dice y se deja caer, como si fuera un comentario sin importancia. La intensidad es la que incomoda, no el contenido."},
+{id:"doble",d:25,t:"Doble adivinación",why:"Encadenar lecturas y mantener el juego vivo. Aquí se demuestra que ya tienes recursos.",
+ how:["Dos adivinaciones en la misma conversación: edad y origen, o ciudad y trabajo.","Entre una y otra, comenta algo tuyo. Si no, pareces adivino de feria.","El fallo se usa: «me he lucido», y sigues."],
+ script:["«Voy con dos: norte y veintitantos. Dime que he hecho pleno.»"],
+ key:"Si aciertas las dos, no te lo creas demasiado: «Suerte, que conste.» Eso te hace más creíble."},
+{id:"cinco",d:27,t:"Conversación de 5 minutos",why:"Sostener. La mayoría se hunde en el minuto 3. Ahí es donde se separa el que sabe del que no.",
+ how:["Si decae: vuelve al contexto o cuenta algo tuyo corto.","Sal tú antes de que se agote.","Anota cuánto duró."],
+ script:["«Me tengo que ir, pero me ha gustado hablar contigo.»","Esa salida es más fuerte que quedarte hasta que el silencio os sepulte."],
+ key:"Irte tú primero es marco, no desinterés. Si quieres seguir, propón un plan concreto al salir."}
+];
+
+/* ============ DATOS: BIBLIOTECA DE RECHAZOS ============ */
+var REJECTIONS=[
+{id:"esperando",t:"«Estoy esperando a alguien»",tag:"Puerta cerrada",
+ sig:"Respuesta de una frase, mira al móvil o al horizonte, cuerpo girado.",
+ means:"Casi siempre es literal. A veces es una salida educada. En ambos casos la puerta está cerrada.",
+ no:["No preguntes «¿a quién?» con tono de celos.","No digas «yo también, a ti» (queda forzado).","No te quedes rondando ni pidas el número igual."],
+ yes:["«Perfecto, sin problema. Que vaya bien.» — media sonrisa, 1 s de contacto visual, te vas.","Opcional, solo si el tono fue neutro (no hostil): «Si al final te dejan tirada, la cola de al lado está mejor. Suerte.» Y te vas. Una frase, no dos."],
+ ref:"Que espere a alguien no es un juicio sobre ti. Es un dato. Retirarte con calma mantiene tu marco intacto."},
+
+{id:"novio",t:"«Tengo novio»",tag:"No claro",
+ sig:"Lo dice rápido, sin agresividad, a veces con una sonrisa leve.",
+ means:"Puede ser verdad o puede ser un escudo. En ambos casos es un no, y merece el mismo respeto.",
+ no:["No digas «solo quería amigos» (suena a excusa patética).","No digas «pues yo no le digo nada» ni propongas secretos.","No preguntes «¿y qué tal?» buscando una grieta."],
+ yes:["«Vaya, suerte la suya. Disfruta de la noche.» y te vas.","«Se agradece la claridad. Que vaya bien.» (reconocer la sinceridad da estatus, no lo quita)."],
+ ref:"La honestidad de ella te ahorra tiempo. Un no claro es infinitamente mejor que un sí falso. Retírate con la cabeza alta."},
+
+{id:"nointeresa",t:"«No, gracias» / «No me interesa»",tag:"Cierre limpio",
+ sig:"Tono seco, respuestas cortas, no se abre a más.",
+ means:"Cierre limpio. No hay nada que negociar ni que interpretar.",
+ no:["No preguntes «¿por qué?» (suena a reproche).","No digas «solo te hablo yo» (te justificas).","No te rías sin motivo para disimular."],
+ yes:["«Entendido. Que tengas buen día.» Una sola frase, media sonrisa, te vas.","Ni una palabra más. El silencio al salir es tuyo."],
+ ref:"Es el ejemplo más puro de «no es personal». Cero drama, cero análisis. Siguiente."},
+
+{id:"hostil",t:"«Déjame en paz» / «No me molestes»",tag:"Límite real",
+ sig:"Tono alto, cuerpo rígido, cara seria, distancia.",
+ means:"La puerta está cerrada y hay tensión. La prioridad absoluta es desescalar.",
+ no:["No respondas con hostilidad ni sarcasmo.","No digas «tranquila, mujer» ni «no te pongas así».","No te quedes a explicar ni a justificarte."],
+ yes:["«Tranquila, me voy. Que vaya bien.» Voz baja, sin sarcasmo. Te vas.","Cero contacto visual extra, cero gesto de rendición."],
+ ref:"Esto no es un juego ni un reto. Si hay tensión real, la única jugada es retirarse rápido. Un no hostil no es un desafío: es un límite. Respétalo y desaparece."},
+
+{id:"prisa",t:"«Voy con prisa» / «Me tengo que ir»",tag:"Ahora no",
+ sig:"Mira la hora, ajusta el bolso, da un paso atrás.",
+ means:"Puede ser verdad o una salida. En ambos casos: no ahora.",
+ no:["No aceleres tu ritmo para seguirla.","No preguntes «¿seguro?» dos veces.","No pidas el número en ese momento: es presión."],
+ yes:["«Claro, no te entretengo. Que te vaya bien.» Te vas.","Si la conversación previa fue bien: «Si te pillo otro día con más tiempo, te digo lo que iba a decir. ¿Cómo te llamas?» — una sola pregunta, y la dejas ir."],
+ ref:"El «ahora no» no es un «nunca». Retirarte con elegancia deja la puerta abierta sin forzarla."},
+
+{id:"vacilando",t:"«¿Me estás vacilando?» / desconfianza",tag:"Prueba, no no",
+ sig:"Cejas levantadas, sonrisa incrédula, «ya, claro».",
+ means:"Te está testeando la intención o el marco. No es un no: es un filtro.",
+ no:["No te justifiques («es que...»).","No cambies de tema por miedo.","No te pongas nervioso ni hables más rápido."],
+ yes:["«¿Vacilarte? Para nada. Solo quería saber si esa cola es siempre así de lenta.» Vuelta al contexto, sin defensa.","«Con esa carita, ¿qué quieres que haga?» Con sonrisa, solo si el tono lo permite."],
+ ref:"La desconfianza suele ser un filtro. Si te justificas, pierdes. Si sigues calmado, la puerta se abre o se cierra limpia. Ambas están bien."},
+
+{id:"desconocidos",t:"«No hablo con desconocidos»",tag:"Límite claro",
+ sig:"Paso atrás, cruza los brazos, mirada esquiva.",
+ means:"Límite de seguridad. Puede ser por prudencia o por desinterés. Ambas = no.",
+ no:["No digas «pero si soy de fiar» (no puedes demostrarlo).","No digas «solo un momento» ni insistas.","No te quedes en su espacio."],
+ yes:["«Me parece perfecto. Cuídate.» Te vas sin insistir, sin gesto de fastidio.","Si quieres dejar algo: «Oye, si te apetece hablar otro día, aquí estoy. Que vaya bien.» Y te vas."],
+ ref:"El marco de seguridad de ella es válido. Respetarlo te da más estatus que saltarlo. El que insiste queda mal; el que se va con calma queda bien."},
+
+{id:"grupo",t:"«Estoy con mis amigas» (grupo)",tag:"Contexto",
+ sig:"Está en grupo, te mira poco, respuestas cortas.",
+ means:"El grupo es la conversación. Si interrumpes a ella sola, pierdes.",
+ no:["No te dirijas solo a ella ignorando al grupo.","No toques a nadie ni te acerques demasiado.","No fuerces una conversación larga si el grupo no está receptivo."],
+ yes:["«Perdonad, no quiero interrumpir. Solo venía a decir que [contexto]. Que lo paséis bien.» Te vas.","Si el grupo está receptivo, habla AL GRUPO: «¿Qué vais a hacer después?» Nunca «¿tú sola?»."],
+ ref:"Si sales con calma, sumas. Si fuerzas, restas. La salida limpia deja mejor recuerdo que una conversación forzada."},
+
+{id:"digital",t:"Digital: visto sin respuesta / ghosting",tag:"Retirada",
+ sig:"Visto, «seco», respuestas de una palabra, días sin contestar.",
+ means:"Desinterés o vida ocupada. En ambos casos: retirada.",
+ no:["No doble mensaje.","No «¿hola?», «¿estás bien?», «¿te he hecho algo?».","No te justifiques ni des explicaciones largas."],
+ yes:["Primer mensaje: pregunta concreta y fácil de responder.","Si responde seco: un segundo y último intento ligero.","Si vuelve silencio: «Te dejo tranquila que andas liada. Si te apetece, seguimos otro día.» Y desapareces de verdad."],
+ ref:"Perseguir baja valor; retirarte con elegancia lo sube. Y te ahorra energía para la siguiente. No hay tercer mensaje: eso es la regla."},
+
+{id:"edadfiltro",t:"«Eres muy joven / muy mayor para mí»",tag:"Filtro",
+ sig:"Lo dice con ligereza o con pena, a veces como excusa.",
+ means:"Filtro de edad. Puede ser real o puede ser una excusa amable. Da igual: es un no.",
+ no:["No digas «la edad es un número» (suena a defensa).","No digas «pero si soy muy maduro» (te pones en evidencia).","No intentes convencerla con ejemplos."],
+ yes:["«Lo entiendo, no siempre encaja. Que vaya bien.» Limpio.","Si hay humor: «Me lo apunto como reto personal. Pero no te agobio, que vaya bien.» Una frase, y te vas."],
+ ref:"No es un rechazo a ti: es un filtro de compatibilidad. No hay nada que argumentar. El que argumenta, pierde."},
+
+{id:"quequieres",t:"«¿Y tú qué quieres?» (desconfianza / test)",tag:"Test",
+ sig:"Tono seco, mirada fija, «dime».",
+ means:"Te está poniendo a prueba. Filtro defensivo, no rechazo.",
+ no:["No digas «nada, nada» (cobarde).","No digas «solo conocerte» (vago).","No te enredes en «pues... es que...»."],
+ yes:["«Conocerte un poco, sin plan. Si no apetece, lo dejamos.» Honesto y ligero.","«Tampoco mucho. Solo me pica la curiosidad, y luego cada uno a lo suyo.» Más relajado."],
+ ref:"La honestidad sin presión desarma. Elige una de las dos y calla. No añadas una tercera frase: la tercera siempre la caga."},
+
+{id:"palabra",t:"Respuesta de una palabra (seca)",tag:"Sin reciprocidad",
+ sig:"«sí», «no», «ok», «ya».",
+ means:"No hay interés ahora mismo. Puede ser timidez o desinterés. En ambos casos: no es tu día.",
+ no:["No hagas 5 preguntas seguidas.","No preguntes «¿estás bien?» ni «¿te molesto?».","No fuerces más conversación."],
+ yes:["«Pues lo dejo, que no te quiero entretener. Que vaya bien.» Te vas.","Si quieres dejar una puerta sin presión: «Si algún día te apetece, aquí estoy. Que vaya bien.» Y te vas."],
+ ref:"Si en dos frases no hay reciprocidad, no hay conversación. Retirarse también es un marco. El que se queda mendigando una palabra pierde."}
+];
+
+/* ============ HELPERS ============ */
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function dayByD(d){for(var i=0;i<PLAN.length;i++){if(PLAN[i].d===d)return PLAN[i]}return null}
+function retoById(id){for(var i=0;i<RETOS.length;i++){if(RETOS[i].id===id)return RETOS[i]}return null}
+function dayComplete(d){
+  var day=dayByD(d), p=S.done[d];
+  if(!p||!day)return false;
+  var blocks=(p.blocks||[]).filter(Boolean).length;
+  if(blocks<3)return false;
+  if(day.gate)return !!S.gates[day.w];
+  return true;
+}
+function dayUnlocked(d){ if(d===1)return true; return dayComplete(d-1); }
+function currentDay(){ for(var i=0;i<PLAN.length;i++){if(!dayComplete(PLAN[i].d))return PLAN[i].d} return 30; }
+function fmt(s){return Math.floor(s/60)+":"+String(Math.max(0,Math.floor(s%60))).padStart(2,"0")}
+function retoList(day){ var r=day.reto; if(!r)return []; return Array.isArray(r)?r:[r]; }
+
+/* ============ TEMPORIZADOR ============ */
+var T={iv:null,btn:null};
+function toggleT(btn){
+  if(T.iv&&T.btn===btn){clearInterval(T.iv);T.iv=null;btn.textContent=btn.dataset.lbl;return}
+  if(T.iv){clearInterval(T.iv);T.iv=null;if(T.btn)T.btn.textContent=T.btn.dataset.lbl}
+  var rem=parseInt(btn.dataset.sec,10);
+  T.btn=btn; btn.textContent="■ "+fmt(rem);
+  T.iv=setInterval(function(){
+    rem--;
+    if(rem<=0){clearInterval(T.iv);T.iv=null;btn.textContent="✓ 0:00";if(navigator.vibrate)navigator.vibrate(300);return}
+    btn.textContent="■ "+fmt(rem);
+  },1000);
+}
+
+/* ============ GRABACIÓN Y ANÁLISIS ============ */
+var MUL=["eh","este","o sea","bueno","pues","en plan","como","mmm","vale"];
+var R={stream:null,mr:null,chunks:[],sr:null,text:"",t0:0,url:null,secs:0,mode:"video"};
+function srSupported(){return !!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+function startSR(){
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  var note=$("#srnote");
+  if(!SR){if(note)note.textContent="Este navegador no soporta análisis automático de voz. Usa Chrome en Android o escritorio. Puedes escribir la transcripción a mano y analizar igual.";return}
+  try{
+    var sr=new SR(); sr.lang="es-ES"; sr.continuous=true; sr.interimResults=true;
+    sr.onresult=function(e){
+      var t="";
+      for(var i=e.resultIndex;i<e.results.length;i++){t+=e.results[i][0].transcript+" "}
+      R.text=t;
+      var ta=$("#transcript"); if(ta){ta.value=t.trim()}
+    };
+    sr.onerror=function(){}; sr.onend=function(){};
+    R.sr=sr; sr.start();
+  }catch(e){}
+}
+function stopStream(){
+  if(R.stream){try{R.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}R.stream=null}
+  if(R.sr){try{R.sr.stop()}catch(e){}R.sr=null}
+}
+function startRec(){
+  var mode=($("#mode")||{}).value||"video"; R.mode=mode;
+  var c={audio:true};
+  if(mode==="video"){c.video={facingMode:"user",width:{ideal:720},height:{ideal:1280}}}
+  navigator.mediaDevices.getUserMedia(c).then(function(stream){
+    R.stream=stream;
+    var v=$("#prev");
+    if(mode==="video"&&v){v.srcObject=stream;v.style.display="block";v.muted=true;v.play().catch(function(){})}
+    R.chunks=[]; R.text=""; R.secs=0;
+    var mr=new MediaRecorder(stream); R.mr=mr;
+    mr.ondataavailable=function(e){if(e.data&&e.data.size)R.chunks.push(e.data)};
+    mr.onstop=function(){
+      var type=(R.chunks[0]&&R.chunks[0].type)||"audio/webm";
+      var blob=new Blob(R.chunks,{type:type});
+      if(R.url)URL.revokeObjectURL(R.url);
+      R.url=URL.createObjectURL(blob);
+      R.secs=(Date.now()-R.t0)/1000;
+      var p=$("#play"); if(p){p.src=R.url;p.style.display="block"}
+      var d=$("#dur"); if(d)d.textContent=R.secs.toFixed(1)+" s";
+      var b=$("#recbtn"); if(b)b.textContent="● Grabar";
+      stopStream();
+    };
+    mr.start(); R.t0=Date.now(); startSR();
+    var b=$("#recbtn"); if(b)b.textContent="■ Parar";
+  }).catch(function(e){
+    alert("No se pudo acceder al micrófono o cámara: "+e.message+"\n\nEn iPhone puede requerir HTTPS. Prueba con modo Audio o abre el archivo desde un servidor local.");
+  });
+}
+function stopRec(){ if(R.mr&&R.mr.state!=="inactive"){try{R.mr.stop()}catch(e){}} }
+function countMul(text){
+  var low=text.toLowerCase(), total=0, detail={};
+  for(var i=0;i<MUL.length;i++){
+    var m=MUL[i];
+    var re=new RegExp("(^|[^a-záéíóúñ])"+m.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"([^a-záéíóúñ]|$)","gi");
+    var n=(low.match(re)||[]).length;
+    if(n>0){detail[m]=n;total+=n}
+  }
+  return {total:total,detail:detail};
+}
+function analyze(){
+  var ta=$("#transcript");
+  var text=(ta?ta.value:"").trim();
+  var secs=R.secs||0;
+  if(!secs){var d=$("#dur"); if(d){var n=parseFloat(d.textContent); if(!isNaN(n))secs=n}}
+  if(!text){alert("Necesitas una transcripción. Graba con el micrófono activo (Chrome) o escríbela a mano en el cuadro.");return}
+  if(!secs)secs=60;
+  var words=text.split(/\s+/).filter(function(w){return w.length>0});
+  var wpm=Math.round(words.length/(secs/60));
+  var mu=countMul(text);
+  var ratio=mu.total/Math.max(words.length,1);
+  var clarity=Math.round(Math.max(0,Math.min(100,100-ratio*400)));
+  var fluidez=Math.round(Math.max(0,Math.min(100,100-Math.abs(wpm-135)/1.2)));
+  var pres=parseInt(($("#pres")||{}).value||"3",10)*20;
+  var day=dayByD(S.cur||currentDay());
+  var entry={d:day?day.d:0,date:new Date().toISOString().slice(0,10),wpm:wpm,mul:mu.total,clarity:clarity,fluidez:fluidez,pres:pres,secs:Math.round(secs)};
+  S.log.push(entry); if(S.log.length>60)S.log=S.log.slice(-60);
+  save(); renderAnalysis(entry,mu);
+}
+function renderAnalysis(e,mu){
+  var html='<div class="card"><h2>Análisis de la sesión</h2><p class="sub">Día '+e.d+' · '+e.secs+' s grabados</p>';
+  html+=metric("Claridad",e.clarity)+metric("Fluidez",e.fluidez)+metric("Presencia",e.pres);
+  html+='<div class="blk"><h3>Datos</h3><ul>';
+  html+='<li>Velocidad: <b>'+e.wpm+'</b> palabras/min (rango óptimo 110-160)</li>';
+  html+='<li>Muletillas: <b>'+e.mul+'</b>';
+  if(mu&&mu.total>0){var parts=[]; for(var k in mu.detail){parts.push("«"+k+"» x"+mu.detail[k])} html+=' ('+parts.join(", ")+")";}
+  html+='</li></ul></div>';
+  if(e.wpm>175)html+='<div class="warnbox">Vas demasiado rápido. Añade una pausa de 1 segundo antes de cada idea importante.</div>';
+  if(e.wpm<95)html+='<div class="warnbox">Vas demasiado lento y puedes sonar dubitativo. Sube un poco el ritmo.</div>';
+  if(e.mul>8)html+='<div class="warnbox">Demasiadas muletillas. Prueba a sustituirlas por silencio: la pausa suena mejor que el «eh».</div>';
+  if(e.clarity>=80&&e.fluidez>=80)html+='<div class="okbox">Buena sesión. Repite mañana con un tema distinto.</div>';
+  html+='</div>';
+  var box=$("#analysis"); if(box)box.innerHTML=html;
+}
+function metric(name,val){
+  return '<div class="met"><div class="lbl"><span>'+name+'</span><b>'+val+'/100</b></div><div class="bar"><i style="width:'+val+'%"></i></div></div>';
+}
+
+/* ============ VISTA: HOY ============ */
+function renderHoy(){
+  if(!S.cur)S.cur=currentDay();
+  var d=S.cur, day=dayByD(d);
+  if(!day){S.cur=1;day=dayByD(1);d=1}
+  if(!dayUnlocked(d)){
+    $("#view").innerHTML='<div class="card"><h2>Día '+d+' bloqueado</h2><p class="sub">Primero completa el día '+(d-1)+'.</p><button class="btn" id="gocur">Ir a mi día actual</button></div>';
+    var b=$("#gocur"); if(b)b.onclick=function(){S.cur=currentDay();save();renderHoy()};
+    return;
+  }
+  var p=S.done[d]||(S.done[d]={blocks:[false,false,false],note:""});
+  if(!p.blocks)p.blocks=[false,false,false];
+  var h="";
+  h+='<div class="card">';
+  h+='<div class="row" style="justify-content:space-between"><span class="tag">Día '+d+' · Semana '+day.w+'</span>';
+  if(day.gate)h+='<span class="tag g">Puerta de nivel</span>';
+  h+='</div>';
+  h+='<h2 style="margin-top:10px;font-size:17px">'+esc(day.t)+'</h2>';
+  h+='<p class="sub">'+esc(day.goal)+'</p>';
+  if(retoList(day).length){
+    for(var i=0;i<retoList(day).length;i++){
+      h+='<span class="tag r">★ Reto: '+esc(retoById(retoList(day)[i]).t)+'</span> ';
+    }
+  }
+  h+='</div>';
+
+  var blocks=[
+    {k:0,title:"Respiración",min:3,steps:day.breath},
+    {k:1,title:"Técnica",min:4,steps:day.tech},
+    {k:2,title:"Aplicación",min:3,steps:day.apply}
+  ];
+
+  for(var j=0;j<blocks.length;j++){
+    var bl=blocks[j];
+    h+='<div class="card"><div class="blkhead"><b>'+bl.title+'</b><div class="row">';
+    h+='<span class="chip">'+bl.min+' min</span>';
+    h+='<button class="tm" data-sec="'+(bl.min*60)+'" data-lbl="▶ '+bl.min+':00">▶ '+bl.min+':00</button>';
+    h+='</div></div><ol>';
+    for(var s=0;s<bl.steps.length;s++){h+='<li>'+esc(bl.steps[s])+'</li>'}
+    h+='</ol>';
+    if(bl.k===0)h+='<div class="breathe" id="bcircle">Pulsa para respirar</div><button class="btn sec" id="bstart" style="width:100%">4-7-8 guiado</button>';
+    h+='<label class="chk"><input type="checkbox" data-blk="'+bl.k+'" '+(p.blocks[bl.k]?"checked":"")+'><span>Bloque completado</span></label>';
+    h+='</div>';
+  }
+
+  if(day.gate){
+    var g=S.gates[day.w];
+    h+='<div class="card"><div class="blkhead"><b>Puerta de nivel '+day.w+'</b><span class="tag '+(g?"ok":"")+'">'+(g?"Superada":"Pendiente")+'</span></div>';
+    h+='<p class="sub">'+esc(day.gate.label)+' (mínimo '+day.gate.sec+' s grabados)</p>';
+    h+='<label class="chk"><input type="checkbox" id="gatechk" '+(g?"checked":"")+'><span>He grabado al menos '+day.gate.sec+' s y cumple los requisitos. Supero la puerta.</span></label>';
+    if(!g)h+='<div class="warnbox">Sin esta puerta no se desbloquea la semana '+(day.w+1)+'.</div>';
+    h+='</div>';
+  }
+
+  h+='<div class="card"><h2>Grabar y analizar</h2><p class="sub">Graba en video para revisar las manos, o en audio si solo quieres voz.</p>';
+  h+='<div class="row"><select id="mode"><option value="video">Video (manos)</option><option value="audio">Solo audio</option></select>';
+  h+='<button class="btn" id="recbtn">● Grabar</button>';
+  h+='<button class="btn sec" id="anbtn">Analizar</button></div>';
+  h+='<p class="sub" id="srnote" style="margin-top:8px">Análisis automático de voz: '+(srSupported()?"disponible en este navegador":"no disponible, escribe la transcripción a mano")+'</p>';
+  h+='<video id="prev" playsinline></video>';
+  h+='<audio id="play" controls></audio>';
+  h+='<p class="sub" style="margin-top:8px">Duración: <b id="dur">0.0 s</b></p>';
+  h+='<textarea id="transcript" placeholder="La transcripción aparecerá aquí (o escríbela tú)."></textarea>';
+  h+='<div class="row" style="margin-top:10px"><span class="sub" style="margin:0">Presencia (autoevaluación):</span><input type="range" id="pres" min="1" max="5" value="3" style="flex:1"></div>';
+  h+='<div id="analysis"></div>';
+  h+='</div>';
+
+  h+='<div class="card"><h2>Notas del día</h2><textarea id="note" placeholder="Qué salió bien, qué mejorar...">'+esc(p.note||"")+'</textarea></div>';
+
+  if(dayComplete(d)){
+    h+='<div class="okbox">Día '+d+' completado. '+(d<30?"Siguiente: día "+(d+1):"Has terminado el curso.")+'</div>';
+    if(d<30)h+='<button class="btn ok" id="nextday" style="width:100%;margin-top:10px">Ir al día '+(d+1)+'</button>';
+  }
+
+  $("#view").innerHTML=h;
+  bindHoy();
+}
+function bindHoy(){
+  var d=S.cur, day=dayByD(d), p=S.done[d];
+  var tms=document.querySelectorAll(".tm");
+  for(var i=0;i<tms.length;i++){tms[i].onclick=function(){toggleT(this)}}
+  var chks=document.querySelectorAll('input[data-blk]');
+  for(var j=0;j<chks.length;j++){
+    chks[j].onchange=function(){
+      var k=parseInt(this.dataset.blk,10);
+      p.blocks[k]=this.checked;
+      save(); renderHoy();
+    };
+  }
+  var bs=$("#bstart"); if(bs)bs.onclick=function(){breathCycle()};
+  var rb=$("#recbtn"); if(rb)rb.onclick=function(){ if(R.mr&&R.mr.state==="recording")stopRec(); else startRec(); };
+  var ab=$("#anbtn"); if(ab)ab.onclick=analyze;
+  var gc=$("#gatechk"); if(gc)gc.onchange=function(){
+    var w=day.w;
+    if(this.checked){S.gates[w]=true}else{delete S.gates[w]}
+    save(); renderHoy();
+  };
+  var nd=$("#nextday"); if(nd)nd.onclick=function(){ S.cur=Math.min(30,d+1); save(); renderHoy(); window.scrollTo(0,0); };
+  var nt=$("#note"); if(nt)nt.oninput=function(){p.note=this.value;save()};
+}
+
+/* ============ RESPIRACIÓN GUIADA ============ */
+var breathing=false;
+function breathCycle(){
+  if(breathing)return; breathing=true;
+  var el=$("#bcircle"); if(!el){breathing=false;return}
+  var cycles=0, total=5;
+  function phase(txt,secs,scale,color,cb){
+    el.textContent=txt;
+    el.style.transitionDuration=secs+"s";
+    el.style.transform="scale("+scale+")";
+    el.style.background=color;
+    setTimeout(function(){if(breathing)cb()},secs*1000);
+  }
+  function inhale(){
+    if(cycles>=total){el.textContent="✓ Listo";el.style.transform="scale(1)";el.style.background="var(--card2)";breathing=false;return}
+    phase("Inhala 4",4,1.15,"rgba(34,211,238,.18)",hold);
+  }
+  function hold(){phase("Retén 7",7,1.15,"rgba(124,92,255,.2)",exhale)}
+  function exhale(){ phase("Exhala 8",8,0.85,"rgba(52,211,153,.15)",function(){cycles++;inhale()}); }
+  inhale();
+}
+
+/* ============ VISTA: PLAN ============ */
+function renderPlan(){
+  var h="";
+  for(var w=1;w<=4;w++){
+    h+='<div class="wk">Semana '+w+'</div>';
+    for(var i=0;i<PLAN.length;i++){
+      var day=PLAN[i]; if(day.w!==w)continue;
+      var unlocked=dayUnlocked(day.d), done=dayComplete(day.d);
+      var cls="day"+(done?" done":"")+(!unlocked?" lock":"")+(S.cur===day.d?" cur":"");
+      h+='<div class="'+cls+'" data-d="'+day.d+'">';
+      h+='<div class="n">'+day.d+'</div>';
+      h+='<div class="tt">'+esc(day.t)+'<small>'+esc(day.goal)+'</small></div>';
+      if(day.gate)h+='<span class="tag g">Puerta</span>';
+      else if(retoList(day).length)h+='<span class="tag r">Reto</span>';
+      if(done)h+='<span class="tag ok">✓</span>';
+      else if(!unlocked)h+='<span class="tag">🔒</span>';
+      h+='</div>';
+    }
+  }
+  $("#view").innerHTML=h;
+  var rows=document.querySelectorAll(".day");
+  for(var k=0;k<rows.length;k++){
+    rows[k].onclick=function(){
+      var d=parseInt(this.dataset.d,10);
+      if(!dayUnlocked(d)){alert("Completa primero el día "+(d-1)+".");return}
+      S.cur=d; save(); switchTab("hoy"); window.scrollTo(0,0);
+    };
+  }
+}
+
+/* ============ VISTA: RETOS ============ */
+function renderRetos(){
+  var h='<div class="card"><h2>Retos de campo</h2><p class="sub">No son exámenes. Son excusas para practicar en el mundo real. Marca el reto cuando lo hayas hecho, salga como salga.</p></div>';
+  for(var i=0;i<RETOS.length;i++){
+    var r=RETOS[i], done=!!S.retos[r.id];
+    h+='<div class="card">';
+    h+='<div class="row" style="justify-content:space-between"><span class="tag r">Día '+r.d+'</span><span class="tag '+(done?"ok":"")+'">'+(done?"Superado":"Pendiente")+'</span></div>';
+    h+='<h2 style="margin-top:10px">'+esc(r.t)+'</h2>';
+    h+='<p class="sub">'+esc(r.why)+'</p>';
+    h+='<h3>Cómo lo haces</h3><ul>';
+    for(var j=0;j<r.how.length;j++)h+='<li>'+esc(r.how[j])+'</li>';
+    h+='</ul>';
+    h+='<h3>Guion</h3>';
+    for(var k=0;k<r.script.length;k++)h+='<div class="quote">'+esc(r.script[k])+'</div>';
+    h+='<h3>Clave</h3><p style="font-size:13.5px;color:#c9d2e0">'+esc(r.key)+'</p>';
+    h+='<label class="chk"><input type="checkbox" data-reto="'+r.id+'" '+(done?"checked":"")+'><span>Reto hecho</span></label>';
+    h+='</div>';
+  }
+  $("#view").innerHTML=h;
+  var cs=document.querySelectorAll("input[data-reto]");
+  for(var m=0;m<cs.length;m++){
+    cs[m].onchange=function(){
+      if(this.checked)S.retos[this.dataset.reto]=true; else delete S.retos[this.dataset.reto];
+      save(); renderRetos();
+    };
+  }
+}
+
+/* ============ VISTA: BIBLIOTECA DE RECHAZOS ============ */
+function renderRechazos(){
+  var h='<div class="card"><h2>Biblioteca de rechazos</h2><p class="sub">12 respuestas típicas, qué significan de verdad y qué hacer. Pulsa cada una para abrirla.</p>';
+  h+='<div class="warnbox"><b>La regla de las 2 frases:</b> haces dos intentos. Si la puerta sigue cerrada, cierras TÚ. Un no se respeta a la primera, no se negocia. Eso no es solo ética: es lo que te mantiene en un marco de estatus alto.</div></div>';
+  for(var i=0;i<REJECTIONS.length;i++){
+    var r=REJECTIONS[i];
+    h+='<details><summary><span>'+esc(r.t)+'</span><span class="tag">'+esc(r.tag)+'</span></summary><div class="body">';
+    h+='<h3>Señales</h3><p style="font-size:13.5px">'+esc(r.sig)+'</p>';
+    h+='<h3>Qué significa de verdad</h3><p style="font-size:13.5px">'+esc(r.means)+'</p>';
+    h+='<h3>Qué NO hacer</h3><ul class="no">';
+    for(var j=0;j<r.no.length;j++)h+='<li>'+esc(r.no[j])+'</li>';
+    h+='</ul>';
+    h+='<h3>Qué decir</h3><ul class="yes">';
+    for(var k=0;k<r.yes.length;k++)h+='<li>'+esc(r.yes[k])+'</li>';
+    h+='</ul>';
+    h+='<div class="okbox"><b>Reencuadre:</b> '+esc(r.ref)+'</div>';
+    h+='</div></details>';
+  }
+  $("#view").innerHTML=h;
+}
+
+/* ============ VISTA: PROGRESO ============ */
+function renderProg(){
+  var done=0; for(var i=0;i<PLAN.length;i++){if(dayComplete(PLAN[i].d))done++}
+  var retos=0; for(var k in S.retos){if(S.retos[k])retos++}
+  var gates=0; for(var g in S.gates){if(S.gates[g])gates++}
+  var dates={}; for(var l=0;l<S.log.length;l++){dates[S.log[l].date]=true}
+  var streak=0, d=new Date();
+  for(var s=0;s<40;s++){
+    var key=d.toISOString().slice(0,10);
+    if(dates[key]){streak++; d.setDate(d.getDate()-1)} else break;
+  }
+  var h='<div class="grid">';
+  h+=stat("Días",done+"/30");
+  h+=stat("Puertas",gates+"/4");
+  h+=stat("Retos",retos+"/"+RETOS.length);
+  h+=stat("Racha",streak+" días");
+  h+='</div>';
+  h+='<div class="card"><h2>Progreso general</h2>';
+  h+=metric("Curso completado",Math.round(done/30*100));
+  h+=metric("Puertas superadas",Math.round(gates/4*100));
+  h+=metric("Retos superados",Math.round(retos/RETOS.length*100));
+  h+='</div>';
+  var logs=S.log.slice(-10).reverse();
+  if(logs.length){
+    h+='<div class="card"><h2>Últimas sesiones</h2>';
+    for(var j=0;j<logs.length;j++){
+      var e=logs[j];
+      h+='<div class="logrow"><span>Día '+e.d+' · '+e.date+'</span><b>'+e.wpm+' ppm · '+e.mul+' mul · '+e.clarity+'%</b></div>';
+    }
+    h+='</div>';
+  }else{
+    h+='<div class="card"><p class="sub" style="margin:0">Aún no hay sesiones analizadas. Graba y pulsa Analizar en la pestaña Hoy.</p></div>';
+  }
+  h+='<div class="card"><h2>Reiniciar</h2><p class="sub">Borra todo tu progreso guardado en este dispositivo.</p><button class="btn bad" id="reset">Borrar progreso</button></div>';
+  $("#view").innerHTML=h;
+  var r=$("#reset"); if(r)r.onclick=function(){
+    if(confirm("¿Seguro? Se borrará todo tu progreso.")){localStorage.removeItem("p30");location.reload()}
+  };
+}
+function stat(k,v){return '<div class="stat"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>'}
+
+/* ============ NAVEGACIÓN ============ */
+var tab="hoy";
+function switchTab(t){
+  tab=t;
+  var bs=document.querySelectorAll("nav button");
+  for(var i=0;i<bs.length;i++){bs[i].classList.toggle("on",bs[i].dataset.t===t)}
+  if(t==="hoy")renderHoy();
+  else if(t==="plan")renderPlan();
+  else if(t==="retos")renderRetos();
+  else if(t==="rechazos")renderRechazos();
+  else renderProg();
+  updateHeader();
+}
+function updateHeader(){
+  var done=0; for(var i=0;i<PLAN.length;i++){if(dayComplete(PLAN[i].d))done++}
+  $("#hdr").textContent=done+"/30 días";
+}
+var nbs=document.querySelectorAll("nav button");
+for(var n=0;n<nbs.length;n++){nbs[n].onclick=function(){switchTab(this.dataset.t)}}
+
+/* ============ INIT ============ */
+S.cur=S.cur||currentDay();
+switchTab("hoy");
+
+/* ============ SERVICE WORKER ============ */
+if("serviceWorker" in navigator && location.protocol!=="file:"){
+  window.addEventListener("load",function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
