@@ -1,2 +1,2 @@
 # presencia30-2
-curo de articulacion 30 dia
+curso de articulación 30 dia
